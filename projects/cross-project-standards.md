@@ -4,14 +4,14 @@
 
 ## Project catalogue status
 
-| Project | Register in this repository | Status as of research date |
+| Project | Register in this repository | Status as of integration review (2026-12-04) |
 | --- | --- | --- |
-| [KubeIntellect](https://github.com/MSKazemi/kubeintellect) | [KubeIntellect register](kubeintellect.md) and [traceability](kubeintellect-traceability.md) | Research proposal on a review branch |
-| [Agent Movement](https://github.com/MSKazemi/agent-movement) | [284-entry draft register](https://github.com/MSKazemi/standards/pull/2) | Unmerged draft PR with 42 historical + 242 unverified discovery candidates |
-| [NovaFabric](https://github.com/MSKazemi/novafabric) | [227-entry draft register](https://github.com/MSKazemi/standards/pull/1) | Unmerged draft PR |
+| [KubeIntellect](https://github.com/MSKazemi/kubeintellect) | [KubeIntellect register](kubeintellect.md) and [traceability](kubeintellect-traceability.md) | 239 candidates; edition and link review pending |
+| Agent Movement (research) | [284-entry register](agent-movement.md) | 118 scoped metadata observations; 166 pending |
+| [NovaFabric](https://github.com/MSKazemi/novafabric) | [264-entry register](novafabric.md) | 227 legacy references pending per-entry source curation |
 | [YazSes](https://github.com/MSKazemi/yazses) | [YazSes register](yazses.md) | 98-entry register on main |
 
-The PR links are status snapshots, not guarantees about future merges. Do not copy private code, internal findings, or unpublished documents into this public catalogue.
+Do not copy private code, internal findings, or unpublished documents into this public catalogue.
 
 ## Reuse matrix
 
