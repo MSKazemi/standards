@@ -342,6 +342,6 @@ KubeIntellect provides conversational Kubernetes diagnosis, agent-managed reads 
 4. Keep this public register limited to public evidence and generic test proposals; private security research and unpublished implementation details must remain outside it.
 5. Treat draft and vendor specifications as experiments until an adopting implementation and interoperability tests justify an assurance claim.
 
-## Related public draft registers
+## Related public registers
 
-The [Agent Movement 284-reference](https://github.com/MSKazemi/standards/pull/2) and [NovaFabric 227-reference](https://github.com/MSKazemi/standards/pull/1) registers are under separate **unmerged draft pull requests** as of this research date. Cross-project ideas are summarized in [the reuse matrix](cross-project-standards.md).
+The [Agent Movement 284-entry register](agent-movement.md) and [NovaFabric 264-entry register](novafabric.md) are companion research inventories. Cross-project ideas are summarized in [the reuse matrix](cross-project-standards.md).
