@@ -68,6 +68,8 @@ function check(input){
  if(errs.length)throw Error(errs.slice(0,15).join("\n"));
  const core=a.rows.filter(r=>r.id.startsWith("expanded-")&&/tier=Core(;|$)/.test(r.notes));
  const coreReviewed=core.filter(r=>reviews.has(r.id)).length;
+ const historical=a.rows.filter(r=>!r.id.startsWith("expanded-"));
+ const historicalReviewed=historical.filter(r=>reviews.has(r.id)).length;
  const pending=pendingQueue(input);
  const pendingCounts=pending.reduce((m,r)=>(m[r.priority]=(m[r.priority]||0)+1,m),{});
  must(pending.length+b.rows.length===a.rows.length,"pending/audit partition mismatch");
@@ -80,8 +82,14 @@ function check(input){
   const line=lines.find(x=>x.startsWith(prefix));
   must(line&&line.endsWith(" | "+state+" |"),r.id+" Markdown review label mismatch");
  }
+ for(const r of historical){
+  const prefix="| ["+escape(r.name)+"]("+r.primary_source_url+") | ";
+  const line=lines.find(x=>x.startsWith(prefix)),v=reviews.get(r.id);
+  const suffix=v?" ["+escape(v.reference_checked)+"]("+v.evidence_url+") — "+escape(v.publisher_status)+" |":" Pending |";
+  must(line&&line.endsWith(suffix),r.id+" historical observation mismatch");
+ }
  if(errs.length)throw Error(errs.slice(0,15).join("\n"));
- return {records:a.rows.length,unique_ids:ids.size,audit_records:b.rows.length,aliases:b.rows.filter(r=>r.outcome==="alias").length,markdown_rows:lines.length,discovery_groups:groups.size,core_discovery_records:core.length,core_metadata_observations:coreReviewed,pending_records:pending.length,pending_by_priority:pendingCounts};
+ return {records:a.rows.length,unique_ids:ids.size,audit_records:b.rows.length,aliases:b.rows.filter(r=>r.outcome==="alias").length,markdown_rows:lines.length,discovery_groups:groups.size,core_discovery_records:core.length,core_metadata_observations:coreReviewed,historical_records:historical.length,historical_metadata_observations:historicalReviewed,pending_records:pending.length,pending_by_priority:pendingCounts};
 }
 function pendingQueue(input){
  const {rows}=parseCSV(input.csv),reviews=new Set(parseCSV(input.audit).rows.map(r=>r.record_id));
@@ -101,7 +109,8 @@ function selfTest(input){
  ["unknown audit record",{...input,audit:writeCSV(a.header,a.rows.map((r,i)=>i===0?{...r,record_id:"missing-record",canonical_id:"missing-record"}:r))}],
  ["self-alias",{...input,audit:writeCSV(a.header,a.rows.map(r=>r.outcome==="alias"?{...r,canonical_id:r.record_id}:r))}],
  ["false promotion",{...input,csv:writeCSV(base.header,base.rows.map(r=>r.id.startsWith("expanded-")&&!r.accessed?{...r,accessed:"2026-12-04"}:r))}],
- ["incorrect Markdown review label",{...input,markdown:input.markdown.replace(/ \| Reviewed metadata \|\n/," | Pending |\n")}]
+ ["incorrect Markdown review label",{...input,markdown:input.markdown.replace(/ \| Reviewed metadata \|\n/," | Pending |\n")}],
+ ["missing historical observation",{...input,markdown:input.markdown.replace(/^(\| \[.*?\]\(https:\/\/[^\n]*?) \| \[[^\n]*?\]\(https:\/\/[^\n]*?\) — [^\n]+ \|$/m,"$1 | Pending |")}]
  ];
  const rejected=[];for(const [n,x] of mutants){try{check(x)}catch(e){rejected.push(n)}}
  if(rejected.length!==mutants.length)throw Error("negative controls not rejected "+JSON.stringify(rejected));
