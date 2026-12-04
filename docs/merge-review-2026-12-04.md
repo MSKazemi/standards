@@ -20,3 +20,7 @@ GitHub-readback CSV parsing validated uniform widths and unique IDs for all 787 
 - Agent Movement: review 166 pending records, grouped metadata and edition scope; run committed validator (`node tools/check-agent-movement-catalog.mjs --self-test`) in a checkout.
 - KubeIntellect: verify 239 publisher references/editions/links and semantic overlaps.
 - Establish automated catalogue and link checks; editorial/public-disclosure review remains outstanding. Do not equate catalogue merge with implementation, conformance, certification, or publisher verification. No product runtime or deployment changed.
+
+## Follow-up merge check — 2026-12-04 21:17 Europe/Rome
+
+Observed main: `c9cf8bf79b1ae7129e43670b7a788f2f79183481`. PRs #1, #2 and #3 are closed and merged. No open PRs. GitHub commit comparisons confirm zero commits ahead of main for all three retained feature branches (NovaFabric 25 behind, Agent Movement 15 behind, KubeIntellect 2 behind at the observed main). No further merge needed; branches preserved. This follow-up verifies ancestry and PR status only, not catalogue content or CI.
