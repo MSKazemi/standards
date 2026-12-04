@@ -11,7 +11,7 @@ This register intentionally contains **only standards-related research content**
 - **Formal normative standards** (e.g., ISO/IEC, IEC, IEEE, W3C Recommendations, finalized RFCs) are different from **community protocols**, **vendor-led specifications**, **IETF Internet-Drafts**, **research methods** and **laws/regulations**.
 - A standard appears because it **may** support a research question, not because it is mandatory, currently implemented, or certified.
 - `Core` means central to studying independently authorized agent continuity; `Conditional` depends on a platform, deployment or product scope; `Watch` is adjacent or emerging. These labels are **research priorities**, not compliance obligations.
-- **Version validity:** the first 42 records preserve earlier source-reported versions and access dates. The expansion began with 242 discovery candidates. 76 now have dated publisher-metadata reviews (including draft and alias records); 166 remain individually unreviewed. **No blanket current-edition claim is made.**
+- **Version validity:** the first 42 records preserve earlier source-reported versions and access dates. The expansion began with 242 discovery candidates. 108 now have dated publisher-metadata reviews (including draft and alias records); 134 remain without a December observation. **No blanket current-edition claim is made.**
 - An official landing page does not guarantee the cited exact edition is still available; catalog-level links and ISO/IEC part numbers require item-level verification.
 - `C1` foundations; `C2` continuity; `C3` compatibility; `C4` trust/safety; `C5` fault-tolerant migration; `C6` provenance; `C7` intelligent mobility. The C1–C7 tags in the CSV are **research lenses**, not compliance standards.
 - Individual standards can be repeated in related groups or appear both in a dated version tracker and in the expansion; treat the total as **catalog entries**, not distinct standardization documents.
@@ -19,7 +19,7 @@ This register intentionally contains **only standards-related research content**
 ## Evidence and how to get started
 
 - [Start here: standards-to-experiment guide](agent-movement-start-here.md)
-- [Publisher metadata audit](../data/agent-movement-source-audit.csv) — 118 checked records, including one explicitly linked alias; 166 inventory records have no December audit entry. All 58 Core discoveries and all 42 historical records have an observation. Some living formats, grouped records, series, drafts and cached publisher snapshots have narrower review scope; coverage is not full current-edition or normative verification.
+- [Publisher metadata audit](../data/agent-movement-source-audit.csv) — 150 scoped observations, including one explicitly linked alias; 134 inventory records have no December audit entry. All 58 Core discoveries and all 42 historical records have an observation. Some living formats, grouped records, series, drafts and cached publisher snapshots have narrower review scope; coverage is not full current-edition or normative verification.
 - [Verification backlog](agent-movement-verification.md) — includes the deterministic remaining review queue.
 
 An audit row checks publisher metadata observed in retrieved sources, not full-text normative requirements, implementation, subsequent revisions, or legal compliance. Historical rows are preserved; dated observations supplement them.
@@ -142,14 +142,14 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) | Core | Versioned and machine-validated handoff and capability envelopes | C1 C2 C3 C6 | Draft metadata |
 | [RFC 8259 JSON](https://datatracker.ietf.org/doc/rfc8259/) | Core | Syntax and interoperability boundaries of JSON documents | C1 C2 C3 C6 | Reviewed metadata |
 | [RFC 8785 JSON Canonicalization Scheme](https://www.rfc-editor.org/info/rfc8785/) | Core | Stable bytes for cryptographic state and receipt signing | C1 C2 C3 C6 | Reviewed metadata |
-| [RFC 8949 CBOR](https://www.rfc-editor.org/rfc/rfc8949) | Conditional | Compact structured state and receipt representation | C1 C2 C3 C6 | Pending |
-| [RFC 8610 CDDL](https://www.rfc-editor.org/rfc/rfc8610) | Conditional | Schema validation for CBOR transport profiles | C1 C2 C3 C6 | Pending |
-| [RFC 6901 JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901) | Conditional | Address fields in state and compatibility reports | C1 C2 C3 C6 | Pending |
-| [RFC 6902 JSON Patch](https://www.rfc-editor.org/rfc/rfc6902) | Conditional | Express explicit, verifiable checkpoint updates | C1 C2 C3 C6 | Pending |
+| [RFC 8949 CBOR](https://www.rfc-editor.org/info/rfc8949/) | Conditional | Compact structured state and receipt representation | C1 C2 C3 C6 | Reviewed metadata |
+| [RFC 8610 CDDL](https://www.rfc-editor.org/info/rfc8610/) | Conditional | Schema validation for CBOR transport profiles | C1 C2 C3 C6 | Reviewed metadata |
+| [RFC 6901 JSON Pointer](https://www.rfc-editor.org/info/rfc6901/) | Conditional | Address fields in state and compatibility reports | C1 C2 C3 C6 | Reviewed metadata |
+| [RFC 6902 JSON Patch](https://www.rfc-editor.org/info/rfc6902/) | Conditional | Express explicit, verifiable checkpoint updates | C1 C2 C3 C6 | Reviewed metadata |
 | [RFC 7396 JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396) | Watch | Alternative merge semantics with deletion edge cases | C1 C2 C3 C6 | Pending |
 | [RFC 9562 UUIDs](https://datatracker.ietf.org/doc/rfc9562/) | Core | Distinct persistent task and execution identifiers | C1 C2 C3 C6 | Reviewed metadata |
 | [RFC 3986 URI Generic Syntax](https://datatracker.ietf.org/doc/rfc3986/) | Core | Unique artifact and destination resource addressing | C1 C2 C3 C6 | Reviewed metadata |
-| [RFC 4648 Base-N Encodings](https://www.rfc-editor.org/rfc/rfc4648) | Conditional | Portable transport of binary digest material | C1 C2 C3 C6 | Pending |
+| [RFC 4648 Base-N Encodings](https://www.rfc-editor.org/info/rfc4648/) | Conditional | Portable transport of binary digest material | C1 C2 C3 C6 | Reviewed metadata |
 | [RFC 7464 JSON Text Sequences](https://www.rfc-editor.org/rfc/rfc7464) | Watch | Stream append-only evidence records | C1 C2 C3 C6 | Pending |
 | [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) | Conditional | Linked context for semantic evidence models | C1 C2 C3 C6 | Pending |
 | [Apache Arrow Columnar Format](https://arrow.apache.org/docs/format/Columnar.html) | Watch | Tabular state artifact exchange for analytical tasks | C1 C2 C3 C6 | Pending |
@@ -165,7 +165,7 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | [RFC 6750 OAuth 2.0 Bearer Token Usage](https://datatracker.ietf.org/doc/rfc6750/) | Core | Credential replay and copied bearer token risks | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 7009 OAuth Token Revocation](https://www.rfc-editor.org/info/rfc7009/) | Core | Compare token revocation with independently observed sink closure | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 7662 OAuth Token Introspection](https://www.rfc-editor.org/info/rfc7662/) | Core | Admission checks for current delegated access | C1 C3 C4 C5 | Reviewed metadata |
-| [RFC 7636 OAuth PKCE](https://www.rfc-editor.org/rfc/rfc7636) | Conditional | Secure authorization code exchange for interactive actors | C1 C3 C4 C5 | Pending |
+| [RFC 7636 OAuth PKCE](https://www.rfc-editor.org/info/rfc7636/) | Conditional | Secure authorization code exchange for interactive actors | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 8414 OAuth Authorization Server Metadata](https://datatracker.ietf.org/doc/rfc8414/) | Core | Identify and validate the grant issuer | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 8707 OAuth Resource Indicators](https://datatracker.ietf.org/doc/rfc8707/) | Core | Audience-bound tokens for tool sink and destination | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 8705 OAuth Mutual-TLS Client Authentication](https://www.rfc-editor.org/info/rfc8705/) | Core | Sender-constrained workload grants | C1 C3 C4 C5 | Reviewed metadata |
@@ -173,41 +173,41 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | [RFC 9700 OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/info/rfc9700/) | Core | Baseline authorization threat mitigations | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 9728 OAuth Protected Resource Metadata](https://www.rfc-editor.org/info/rfc9728/) | Core | Secure discovery of protected tool resources | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 9207 OAuth Issuer Identification](https://datatracker.ietf.org/doc/rfc9207/) | Core | Issuer binding during multitenant or cross-domain handoff | C1 C3 C4 C5 | Reviewed metadata |
-| [RFC 9068 OAuth JWT Access Token Profile](https://www.rfc-editor.org/rfc/rfc9068) | Conditional | Interoperable audience and scope-bearing access tokens | C1 C3 C4 C5 | Pending |
+| [RFC 9068 OAuth JWT Access Token Profile](https://www.rfc-editor.org/info/rfc9068/) | Conditional | Interoperable audience and scope-bearing access tokens | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 8725 JWT Best Current Practices](https://datatracker.ietf.org/doc/rfc8725/) | Core | Prevent token-type and signing algorithm confusion | C1 C3 C4 C5 | Reviewed metadata |
-| [RFC 9126 OAuth Pushed Authorization Requests](https://www.rfc-editor.org/rfc/rfc9126) | Conditional | Protect interactive grant parameters | C1 C3 C4 C5 | Pending |
-| [RFC 9101 JWT-Secured Authorization Requests](https://www.rfc-editor.org/rfc/rfc9101) | Conditional | Bound authentication request parameters | C1 C3 C4 C5 | Pending |
-| [RFC 8628 OAuth Device Authorization Grant](https://www.rfc-editor.org/rfc/rfc8628) | Conditional | User-approved grants on devices with limited interfaces | C1 C3 C4 C5 | Pending |
+| [RFC 9126 OAuth Pushed Authorization Requests](https://www.rfc-editor.org/info/rfc9126/) | Conditional | Protect interactive grant parameters | C1 C3 C4 C5 | Reviewed metadata |
+| [RFC 9101 JWT-Secured Authorization Requests](https://www.rfc-editor.org/info/rfc9101/) | Conditional | Bound authentication request parameters | C1 C3 C4 C5 | Reviewed metadata |
+| [RFC 8628 OAuth Device Authorization Grant](https://www.rfc-editor.org/info/rfc8628/) | Conditional | User-approved grants on devices with limited interfaces | C1 C3 C4 C5 | Reviewed metadata |
 | [RFC 8693 OAuth Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html) | Core | Exchange a credential for narrower downstream audience or actor | C1 C3 C4 C5 | Alias — rfc8693 |
-| [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | Conditional | Federated human identity; not agent ownership semantics | C1 C3 C4 C5 | Pending |
+| [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | Conditional | Federated human identity; not agent ownership semantics | C1 C3 C4 C5 | Reviewed metadata |
 | [OpenID Federation 1.1](https://openid.net/specs/openid-federation-1_1-final.html) | Watch | Federation and trust anchor metadata | C1 C3 C4 C5 | Reviewed metadata |
 | [SAML 2.0](https://docs.oasis-open.org/security/saml/v2.0/) | Watch | Enterprise federation; assertion not execution fencing | C1 C3 C4 C5 | Pending |
-| [RFC 7643 SCIM Core Schema](https://www.rfc-editor.org/rfc/rfc7643) | Conditional | Provision identities for nonhuman service principals | C1 C3 C4 C5 | Pending |
-| [RFC 7644 SCIM Protocol](https://www.rfc-editor.org/rfc/rfc7644) | Conditional | Identity deprovisioning and lifecycle management | C1 C3 C4 C5 | Pending |
-| [NIST SP 800-162 ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final) | Conditional | Attribute-driven movement admission and effect policy | C1 C3 C4 C5 | Pending |
+| [RFC 7643 SCIM Core Schema](https://www.rfc-editor.org/info/rfc7643/) | Conditional | Provision identities for nonhuman service principals | C1 C3 C4 C5 | Reviewed metadata |
+| [RFC 7644 SCIM Protocol](https://www.rfc-editor.org/info/rfc7644/) | Conditional | Identity deprovisioning and lifecycle management | C1 C3 C4 C5 | Reviewed metadata |
+| [NIST SP 800-162 ABAC](https://csrc.nist.gov/pubs/sp/800/162/upd2/final) | Conditional | Attribute-driven movement admission and effect policy | C1 C3 C4 C5 | Reviewed metadata |
 
 ### Cryptographic protection and verifiable credentials (18)
 
 | Reference and source | Research priority | Relevance | Research tracks | Metadata review |
 | --- | --- | --- | --- | --- |
 | [RFC 7515 JSON Web Signature](https://datatracker.ietf.org/doc/rfc7515/) | Core | Signed grants, handoff statements and receipts | C4 C5 C6 | Reviewed metadata |
-| [RFC 7516 JSON Web Encryption](https://www.rfc-editor.org/rfc/rfc7516) | Conditional | Protect sensitive task context sent to a destination | C4 C5 C6 | Pending |
+| [RFC 7516 JSON Web Encryption](https://www.rfc-editor.org/info/rfc7516/) | Conditional | Protect sensitive task context sent to a destination | C4 C5 C6 | Reviewed metadata |
 | [RFC 7517 JSON Web Key](https://datatracker.ietf.org/doc/rfc7517/) | Core | Represent verification keys and key identifiers | C4 C5 C6 | Reviewed metadata |
 | [RFC 7519 JSON Web Token](https://datatracker.ietf.org/doc/rfc7519/) | Core | Signed attribute-carrying claims | C4 C5 C6 | Reviewed metadata |
-| [RFC 8392 CBOR Web Token](https://www.rfc-editor.org/rfc/rfc8392) | Conditional | Compact constrained-device claims | C4 C5 C6 | Pending |
+| [RFC 8392 CBOR Web Token](https://www.rfc-editor.org/info/rfc8392/) | Conditional | Compact constrained-device claims | C4 C5 C6 | Reviewed metadata |
 | [RFC 9052 COSE Structures and Process](https://datatracker.ietf.org/doc/rfc9052/) | Core | Compact machine-verifiable evidence objects | C4 C5 C6 | Reviewed metadata |
-| [RFC 9053 COSE Initial Algorithms](https://www.rfc-editor.org/rfc/rfc9053) | Conditional | Interoperable signatures and encrypted envelopes | C4 C5 C6 | Pending |
-| [RFC 9180 Hybrid Public Key Encryption](https://www.rfc-editor.org/rfc/rfc9180) | Conditional | Destination-key encrypted handoff artifacts | C4 C5 C6 | Pending |
+| [RFC 9053 COSE Initial Algorithms](https://www.rfc-editor.org/info/rfc9053/) | Conditional | Interoperable signatures and encrypted envelopes | C4 C5 C6 | Reviewed metadata |
+| [RFC 9180 Hybrid Public Key Encryption](https://www.rfc-editor.org/info/rfc9180/) | Conditional | Destination-key encrypted handoff artifacts | C4 C5 C6 | Reviewed metadata |
 | [TLS 1.3 — RFC 8446 (historical), RFC 9846 (successor)](https://datatracker.ietf.org/doc/rfc8446/) | Core | Secure authenticated cross-runtime transport | C4 C5 C6 | Reviewed metadata |
 | [RFC 5280 X.509 PKI Certificate Profile](https://datatracker.ietf.org/doc/rfc5280/) | Core | Certificate chain validation for peer identities | C4 C5 C6 | Reviewed metadata |
-| [RFC 3161 Time-Stamp Protocol](https://www.rfc-editor.org/rfc/rfc3161) | Conditional | Trusted timestamps for evidence sequencing | C4 C5 C6 | Pending |
-| [RFC 6960 Online Certificate Status Protocol](https://www.rfc-editor.org/rfc/rfc6960) | Conditional | Certificate status and revocation information | C4 C5 C6 | Pending |
-| [RFC 9162 Certificate Transparency v2](https://www.rfc-editor.org/rfc/rfc9162) | Conditional | Append-only transparency and equivocation threats | C4 C5 C6 | Pending |
-| [W3C Verifiable Credential Data Integrity 1.0](https://www.w3.org/TR/vc-data-integrity/) | Conditional | Credential integrity and controller proofs | C4 C5 C6 | Pending |
-| [W3C Bitstring Status List 1.0](https://www.w3.org/TR/vc-bitstring-status-list/) | Conditional | Credential revocation/suspension signals | C4 C5 C6 | Pending |
-| [W3C Controlled Identifiers 1.0](https://www.w3.org/TR/cid-1.0/) | Conditional | Verification-method and key controller relationship | C4 C5 C6 | Pending |
-| [NIST FIPS 186-5 Digital Signature Standard](https://csrc.nist.gov/pubs/fips/186-5/final) | Conditional | Signature algorithm assurance baseline | C4 C5 C6 | Pending |
-| [NIST SP 800-57 Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) | Conditional | Key rotation and compromise recovery | C4 C5 C6 | Pending |
+| [RFC 3161 Time-Stamp Protocol](https://www.rfc-editor.org/info/rfc3161/) | Conditional | Trusted timestamps for evidence sequencing | C4 C5 C6 | Reviewed metadata |
+| [RFC 6960 Online Certificate Status Protocol](https://www.rfc-editor.org/info/rfc6960/) | Conditional | Certificate status and revocation information | C4 C5 C6 | Reviewed metadata |
+| [RFC 9162 Certificate Transparency v2](https://www.rfc-editor.org/info/rfc9162/) | Conditional | Append-only transparency and equivocation threats | C4 C5 C6 | Reviewed metadata |
+| [W3C Verifiable Credential Data Integrity 1.0](https://www.w3.org/TR/2025/REC-vc-data-integrity-20250515/) | Conditional | Credential integrity and controller proofs | C4 C5 C6 | Reviewed metadata |
+| [W3C Bitstring Status List 1.0](https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/) | Conditional | Credential revocation/suspension signals | C4 C5 C6 | Reviewed metadata |
+| [W3C Controlled Identifiers 1.0](https://www.w3.org/TR/2025/REC-cid-1.0-20250515/) | Conditional | Verification-method and key controller relationship | C4 C5 C6 | Reviewed metadata |
+| [NIST FIPS 186-5 Digital Signature Standard](https://csrc.nist.gov/pubs/fips/186-5/final) | Conditional | Signature algorithm assurance baseline | C4 C5 C6 | Reviewed metadata |
+| [NIST SP 800-57 Key Management](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) | Conditional | Key rotation and compromise recovery | C4 C5 C6 | Reviewed metadata |
 
 ### Network transport, event messaging and discovery (15)
 
@@ -237,11 +237,11 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | Core | Interoperable machine-readable provenance relationships | C2 C4 C6 | Reviewed metadata |
 | [W3C Trace Context](https://www.w3.org/TR/trace-context/) | Core | Correlate operations across services; not an independent proof | C2 C4 C6 | Reviewed metadata |
 | [W3C Baggage](https://www.w3.org/TR/baggage/) | Conditional | Propagate diagnostic context with strict privacy constraints | C2 C4 C6 | Pending |
-| [SLSA v1.2](https://slsa.dev/spec/v1.2/) | Conditional | Assure provenance of software packages and containers | C2 C4 C6 | Pending |
-| [SPDX Specification](https://spdx.github.io/spdx-spec/) | Conditional | Component licenses and software bill of materials | C2 C4 C6 | Pending |
-| [CycloneDX Specification](https://cyclonedx.org/specification/overview/) | Conditional | Portable software component inventory | C2 C4 C6 | Pending |
-| [NIST SP 800-218 SSDF](https://csrc.nist.gov/pubs/sp/800/218/final) | Conditional | Secure delivery practices for movable software components | C2 C4 C6 | Pending |
-| [Sigstore Bundle Format](https://docs.sigstore.dev/about/bundle/) | Conditional | Offline verification of signing evidence | C2 C4 C6 | Pending |
+| [SLSA v1.2](https://slsa.dev/spec/v1.2/) | Conditional | Assure provenance of software packages and containers | C2 C4 C6 | Reviewed metadata |
+| [SPDX Specification](https://spdx.github.io/spdx-spec/v3.0.1/) | Conditional | Component licenses and software bill of materials | C2 C4 C6 | Reviewed metadata |
+| [CycloneDX Specification](https://cyclonedx.org/specification/overview/) | Conditional | Portable software component inventory | C2 C4 C6 | Reviewed metadata |
+| [NIST SP 800-218 SSDF](https://csrc.nist.gov/pubs/sp/800/218/final) | Conditional | Secure delivery practices for movable software components | C2 C4 C6 | Reviewed metadata |
+| [Sigstore Bundle Format](https://docs.sigstore.dev/about/bundle/) | Conditional | Offline verification of signing evidence | C2 C4 C6 | Reviewed metadata |
 | [OpenSSF Security Scorecard](https://securityscorecards.dev/) | Watch | Repository hygiene indicators; not certification | C2 C4 C6 | Pending |
 | [RFC 9921 COSE Timestamping](https://www.rfc-editor.org/info/rfc9921/) | Watch | Crypto timestamp evidence design | C2 C4 C6 | Reviewed metadata |
 | [RFC 9995 COSE Hash Envelope](https://www.rfc-editor.org/info/rfc9995/) | Watch | Hash binding candidate for receipt payloads; verify RFC metadata | C2 C4 C6 | Reviewed metadata |
@@ -372,7 +372,7 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | [WebAssembly Component Model](https://component-model.bytecodealliance.org/) | Conditional | Typed interface composition for portable agent tools | C2 C3 C4 C5 C7 | Pending |
 | [WASI Preview 2](https://wasi.dev/) | Conditional | Sandboxed host capability interfaces | C2 C3 C4 C5 C7 | Pending |
 | [WebAssembly Interface Types (WIT)](https://component-model.bytecodealliance.org/design/wit.html) | Conditional | Typed component interface and compatibility checks | C2 C3 C4 C5 C7 | Pending |
-| [RFC 9334 RATS Architecture](https://www.rfc-editor.org/rfc/rfc9334) | Conditional | Verify remote host/device state before admitting authority | C2 C3 C4 C5 C7 | Pending |
+| [RFC 9334 RATS Architecture](https://www.rfc-editor.org/info/rfc9334/) | Conditional | Verify remote host/device state before admitting authority | C2 C3 C4 C5 C7 | Reviewed metadata |
 | [Trusted Computing Group TPM 2.0 Library](https://trustedcomputinggroup.org/resource/tpm-library-specification/) | Conditional | Hardware-rooted measurement and signing key protection | C2 C3 C4 C5 C7 | Pending |
 | [DMTF Redfish](https://www.dmtf.org/standards/redfish) | Watch | Device inventory, health and firmware management | C2 C3 C4 C5 C7 | Pending |
 | [ETSI MEC 003 Edge Framework](https://www.etsi.org/technologies/multi-access-edge-computing) | Watch | Edge application placement and platform semantics | C2 C3 C4 C5 C7 | Pending |
@@ -437,6 +437,14 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | [MLCommons MLPerf Inference](https://mlcommons.org/benchmarks/inference/) | Watch | Optional hardware and inference cost comparisons | C1 C2 C3 C6 C7 | Pending |
 | [MLCommons MLPerf Training](https://mlcommons.org/benchmarks/training/) | Watch | Optional model training performance context | C1 C2 C3 C6 C7 | Pending |
 | [NIST AI Test Evaluation Validation and Verification](https://www.nist.gov/artificial-intelligence) | Conditional | Experimental test and evaluation design | C1 C2 C3 C6 C7 | Pending |
+
+### Conditional security, state and supply-chain review — 2026-12-04
+
+This pass records 32 additional conditional references: 20 RFCs, OpenID Connect Core and three W3C Recommendations, four NIST publications and four supply-chain specifications/formats. The original catalogue IDs and previous evidence records are unchanged. See each audit row for edition, source date, snapshot freshness and limits. Most RFC/W3C observations use publisher snapshots approximately three months old; they are not a live check for all later amendments.
+
+Important status distinctions: RFC 9053 (updated by RFC 9864), RFC 9180 and RFC 9334 are Informational; RFC 9162 is Experimental; RFC 8949 is Internet Standard STD 94. SCIM RFCs 7643/7644 list RFCs 9865/9967 updates. OCSP RFC 6960 lists RFCs 8954/9654 updates; TSP RFC 3161 lists RFC 5816; CDDL RFC 8610 lists RFC 9682. These update relationships require profile-specific reading before implementation. W3C Data Integrity, Bitstring Status List and Controlled Identifiers were observed as Recommendations dated 2025-05-15. NIST's project list distinguishes final SSDF 1.1 from draft 1.2; the observed SP 800-57 Part 1 Rev. 5 and Rev. 6 draft are separate records. The SLSA, SPDX, CycloneDX and Sigstore observations record specific versions or media types, not certification levels.
+
+Research consequence: cryptographic integrity, encryption, attestation, identity provisioning, credential status and artifact provenance solve different problems. A successful authorization request, certificate check, log inclusion, credential proof or SBOM must not be interpreted as exclusive task ownership or complete revocation. Test negative paths at independent enforcement points, including stale grants, unknown status, wrong recipients, conflicting revisions and omitted receipts.
 
 ## Verification and maintenance gates
 

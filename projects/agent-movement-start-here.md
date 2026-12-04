@@ -4,7 +4,7 @@
 
 ## Read the evidence first
 
-The [complete inventory](agent-movement.md) contains 284 catalog records. The [machine-readable catalog](../data/agent-movement-standards.csv) preserves 42 historical records and 242 discovery records. The [publisher metadata audit](../data/agent-movement-source-audit.csv) records 118 dated observations, including all 42 historical records and 76 discovery records and one explicit duplicate alias. All 58 Core-priority discovery records and all 42 historical records now have scoped observations; IEC series and community-draft observations remain scoped or provisional. A checked title or edition is not a checked normative clause.
+The [complete inventory](agent-movement.md) contains 284 catalog records. The [machine-readable catalog](../data/agent-movement-standards.csv) preserves 42 historical records and 242 discovery records. The [publisher metadata audit](../data/agent-movement-source-audit.csv) records 150 dated observations, including all 42 historical records and 108 discovery records and one explicit duplicate alias. All 58 Core-priority discovery records and all 42 historical records now have scoped observations; IEC series and community-draft observations remain scoped or provisional. A checked title or edition is not a checked normative clause.
 
 **Corrections:** RFC 8785 is Informational; RFC 9700 is BCP; ISO/IEC TR 42106:2026 is a Technical Report; ISO/IEC TS 8200:2024 addresses controllability of automated AI systems. ISO/IEC 24970 and 42105 are shown under publication, not published, in observed ISO records. OpenID Federation 1.1 is an approved final specification. The conversation-records draft has been replaced by a vCon extension proposal. RFC 8446 is superseded by RFC 9846 for TLS 1.3; RFC 9052 is part of STD 96; JSON Schema 2020-12 is a project-published draft dialect. IEC 61508 Part 1 has a newer observed pre-release, not a confirmed final edition. See the audit for links.
 
@@ -23,6 +23,17 @@ The historical follow-up identifies newer observed releases for SPIRE, OPA, Open
 ## NEXT — compatibility and cross-boundary trust
 
 Investigate A2A delegation, MCP version negotiation and least-privilege tool rebinding; federation, SPIFFE and WIMSE only as scoped trust/identity mechanisms; structured event delivery and durable recovery. Draft-specific features stay experimental and pinned. Do not equate federated identity with task continuity.
+
+## Conditional security profiles: choose only what a deployment needs
+
+| Scope | Candidate references | Required independent test |
+| --- | --- | --- |
+| Human-mediated authorization and identity lifecycle | RFC 7636/9068/9126/9101/8628, OpenID Connect Core 1.0 errata set 2, SCIM 7643/7644, NIST ABAC | Wrong issuer/audience/type, stale account or withdrawn consent cannot authorize an effect |
+| Protected state and credential evidence | RFC 7516/8392/9053/9180, W3C Data Integrity, Bitstring Status List, Controlled Identifiers, FIPS 186-5, SP 800-57 | Wrong recipient, key, proof purpose or stale status rejects; unknown status is represented explicitly |
+| Evidence and supply-chain integrity | RFC 3161/6960/9162/9334, SLSA, SPDX, CycloneDX, Sigstore bundle, SSDF | Invalid signature, missing receipt, wrong artifact digest, untrusted attester and stale evidence remain distinguishable |
+| Portable data | RFC 8949/8610/6901/6902/4648 | Invalid or ambiguous encoding, incompatible base revision and unauthorized field access fail safely |
+
+These are alternative or complementary building blocks; do not implement every profile simultaneously. Read applicable updates and choose the smallest testable contract. The status distinctions and source-snapshot limitations are in the dated audit.
 
 ## LATER — conditional deployments
 
