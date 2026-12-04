@@ -1,36 +1,48 @@
-# Standards — cross-project technical reference hub
+# Standards — technical reference register
 
-Public, version-aware research registers for **standards, specifications, protocols, guidance, and regulatory references** relevant to open-source engineering and AI-agent systems.
+A version-aware, public index of **standards, specifications, protocols, guidance, and regulatory references** relevant to open-source engineering and research projects.
 
-## Project standards registers
+## Start here
 
-| Project | Register | Reference scope and status |
-| --- | --- | --- |
-| [YazSes](https://github.com/MSKazemi/yazses) | [YazSes register](projects/yazses.md) | **98** entries; already on `main` |
-| [KubeIntellect](https://github.com/MSKazemi/kubeintellect) | [KubeIntellect register](projects/kubeintellect.md) · [traceability](projects/kubeintellect-traceability.md) · [CSV](data/kubeintellect-standards.csv) | **239** candidates in 11 families; proposed review-branch addition |
-| [NovaFabric](https://github.com/MSKazemi/novafabric) | [Review draft PR #1](https://github.com/MSKazemi/standards/pull/1) | **227** candidate references; unmerged PR (no file on `main` yet) |
-| [Agent Movement](https://github.com/MSKazemi/agent-movement) | [Review draft PR #2](https://github.com/MSKazemi/standards/pull/2) | **284** inventory rows (42 dated + 242 discovery candidates); unmerged PR (no file on `main` yet) |
+**Using standards for NovaFabric?** Read the [plain-English NovaFabric quick start](docs/novafabric-start-here.md) first. It answers three questions: **what to verify now, what to consider later, and the first three concrete engineering jobs.** The full list of 264 references is supporting research, **not** 264 mandatory features or conformance claims.
 
-**Cross-project references:** [Standards reuse and research matrix](projects/cross-project-standards.md).  
-**Editorial controls:** [Verification and conformance methodology](docs/verification-methodology.md).
+## Project registers
 
-> Counts are **catalogue records, not distinct standards**; overlaps occur across projects. Provisional entries may be withdrawn, obsolete or incorrect. Each register is a research inventory, not a legal opinion, certification claim or software implementation status.
+| Project | Register | Scope |
+|---|---|---|
+| [YazSes](https://github.com/MSKazemi/yazses) | [YazSes standards and applicability](projects/yazses.md) | Offline dictation, ASR/audio, multilingual text, accessibility, privacy/security, AI, open-source supply chains, desktop/agent interoperability, optional XR and biosignals |
+| [NovaFabric](https://github.com/MSKazemi/novafabric) | [NovaFabric standards and regulatory landscape](projects/novafabric.md) | AI agent run evidence, cryptographic verification, provenance, replay, governance, privacy, identity, supply-chain integrity, regulated sectors and scientific archiving |
+| **Agent Movement (research)** | [Agent Movement standards register](projects/agent-movement.md) · [284-entry CSV](data/agent-movement-standards.csv) | Agent-to-agent/tool protocols, continuity, compatibility, delegated authorization, identity, cryptography, provenance, distributed systems, cloud/edge, AI governance, robotics and regulatory references |
+| [KubeIntellect](https://github.com/MSKazemi/kubeintellect) | [KubeIntellect register](projects/kubeintellect.md) · [traceability](projects/kubeintellect-traceability.md) · [CSV](data/kubeintellect-standards.csv) | Kubernetes, agent authorization, AI governance, security, interoperability and assurance |
 
-## How to read a register
+The YazSes register contains **98 reference entries across 10 categories**, and the NovaFabric register contains **264 reference entries across 14 categories** (227 initial references + 37 additional candidates), based on research dated **2026-11-21**. Counts are per-project; overlapping references may appear in more than one register.
 
-Published international standards, IETF RFCs, W3C Recommendations, industry/community specifications, NIST/OWASP guidance, security benchmarks, unpublished drafts and laws are **different types of material**. A reference's presence means potential relevance, not automatic applicability. Check the exact edition and publisher before using the reference as a normative requirement; many ISO/IEC/IEEE/CIS texts are not freely redistributable.
+The Agent Movement register contains **284 catalog entries** (42 previously version-tracked references plus 242 additional discovery candidates across 16 topical groups), assembled on **2026-11-21**. Many added entries remain **unverified for exact current edition and maturity**; the list is a research inventory, not a certification or 284 unique normative standards. See the [start-here guide](projects/agent-movement-start-here.md), [dated publisher metadata audit](data/agent-movement-source-audit.csv) (118 reviewed records; all 58 Core discoveries and all 42 historical records have scoped observations), and [verification backlog](projects/agent-movement-verification.md).
 
-**Core** and **Targeted** prioritize research effort; **Conditional** and **Scope-check** depend on capability, jurisdiction or deployment; **Watch** denotes emerging or adjacent material. These are not certification levels.
+The KubeIntellect register contains **239 candidates across 11 families**, all pending individual edition and link review. Across all four registers there are **885 catalogue entries**, not distinct standards.
 
-## Ownership and source of truth
+## How to use the registers
 
-- **This repository** owns public standards discovery metadata, comparative mapping and publisher verification notes.
-- The individual software repositories own implementation, test results, design decisions, release gates and live issue tracking.
-- Draft pull requests remain independent: this review branch does **not** merge NovaFabric or Agent Movement inventories.
-- **No private implementation material or confidential security findings** belong in the public standards repository.
+The [standards adoption workflow](docs/how-to-use-standards.md) explains how to assess legal applicability, choose a versioned technical profile, create independent conformance tests, and make appropriately scoped claims. The [adoption record template](templates/standard-adoption-record.md) is reusable across projects. NovaFabric also has a [prioritized workplan](projects/novafabric-standards-adoption-plan.md) and [filterable CSV](data/novafabric-standards.csv). Research priorities are not product task urgency or proof of compliance.
 
-## Review and contribution
+See also the [cross-project reuse matrix](projects/cross-project-standards.md) and [verification methodology](docs/verification-methodology.md).
 
-Start from [verification methodology](docs/verification-methodology.md). Verify specific identifiers and editions with primary issuing organizations; record the date and source; map only scoped, testable controls to the owning implementation. Do not reproduce copyright-protected standards or claim independent certification without evidence.
+## How to interpret the lists
 
-**Catalogued on 21 November 2026 (Europe/Rome).** The KubeIntellect content is proposed for review, with no runtime changes, no automatic compliance assertions and no merger of the other draft PRs.
+A listing indicates **potential relevance**, not mandatory applicability or certification. Engineering standards, voluntary frameworks, operating-system API specifications, and law/regulation are identified separately. Requirements change with jurisdiction, edition, product claims, and deployment context; check official sources before adopting a requirement. Some ISO/IEC/IEEE standard texts must be purchased under the publisher's terms; this repository links to official landing pages and **does not reproduce copyrighted standards**.
+
+For each project, document a standard's scope, edition, applicability, mapped feature, implementation evidence, tests, known gaps, and review status. The presence of a reference does **not** mean compliance or testing is complete.
+
+## Project ownership and source of truth
+
+- **This repository** is the home for the cross-domain standards index and the per-project YazSes, NovaFabric, Agent Movement and KubeIntellect applicability inventories.
+- **[YazSes](https://github.com/MSKazemi/yazses)** remains the source of truth for actual software behavior, tests, ADRs, research protocols and implementation decisions, including [AGENTS.md](https://github.com/MSKazemi/yazses/blob/main/AGENTS.md).
+- **[NovaFabric](https://github.com/MSKazemi/novafabric)** remains the source of truth for shipped software behavior, tests and conformance claims, including its [standards-conformance reference](https://github.com/MSKazemi/novafabric/blob/main/docs/standards-conformance.md).
+- Proposed engineering work should link existing project issues rather than duplicating their tracking here.
+- No private business or confidential material should be included in this public repository.
+
+## Contribution / review
+
+Before updating a reference, check the publisher's catalogue and the latest edition; prefer an official landing page to a direct PDF, distinguish **official standard** from **community specification**, and use dated verification notes. Do not make legal, medical, security or accessibility certification claims without scope-specific documented evidence.
+
+This repository is an informational research catalogue, not legal advice.
