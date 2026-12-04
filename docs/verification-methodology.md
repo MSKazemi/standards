@@ -58,9 +58,9 @@ Automate CSV parsing, required fields, uniqueness, valid URL syntax, allowed typ
 
 The standards repo is **public**. Do not import private repository URLs, unpublished experimental designs, vulnerable code locations, private issues, credentials, unpublished measurements or proprietary standards bodies' texts. A generic standards-to-control scenario may be public while the specific weakness it was motivated by remains confidential.
 
-## Relevant draft catalogues
+## Relevant catalogues
 
-- [Agent Movement draft PR #2](https://github.com/MSKazemi/standards/pull/2)
-- [NovaFabric draft PR #1](https://github.com/MSKazemi/standards/pull/1)
+- [Agent Movement catalogue](../projects/agent-movement.md)
+- [NovaFabric catalogue](../projects/novafabric.md)
 - [KubeIntellect catalogue](../projects/kubeintellect.md)
 - [KubeIntellect traceability](../projects/kubeintellect-traceability.md)
