@@ -12,8 +12,11 @@ A version-aware, public index of **standards, specifications, protocols, guidanc
 |---|---|---|
 | [YazSes](https://github.com/MSKazemi/yazses) | [YazSes standards and applicability](projects/yazses.md) | Offline dictation, ASR/audio, multilingual text, accessibility, privacy/security, AI, open-source supply chains, desktop/agent interoperability, optional XR and biosignals |
 | [NovaFabric](https://github.com/MSKazemi/novafabric) | [NovaFabric standards and regulatory landscape](projects/novafabric.md) | AI agent run evidence, cryptographic verification, provenance, replay, governance, privacy, identity, supply-chain integrity, regulated sectors and scientific archiving |
+| **Agent Movement (research)** | [Agent Movement standards register](projects/agent-movement.md) · [284-entry CSV](data/agent-movement-standards.csv) | Agent-to-agent/tool protocols, continuity, compatibility, delegated authorization, identity, cryptography, provenance, distributed systems, cloud/edge, AI governance, robotics and regulatory references |
 
 The YazSes register contains **98 reference entries across 10 categories**, and the NovaFabric register contains **264 reference entries across 14 categories** (227 initial references + 37 additional candidates), based on research dated **2026-11-21**. Counts are per-project; overlapping references may appear in more than one register.
+
+The Agent Movement register contains **284 catalog entries** (42 previously version-tracked references plus 242 additional discovery candidates across 16 topical groups), assembled on **2026-11-21**. Many added entries remain **unverified for exact current edition and maturity**; the list is a research inventory, not a certification or 284 unique normative standards. See the [start-here guide](projects/agent-movement-start-here.md), [dated publisher metadata audit](data/agent-movement-source-audit.csv) (118 reviewed records; all 58 Core discoveries and all 42 historical records have scoped observations), and [verification backlog](projects/agent-movement-verification.md).
 
 ## How to use the registers
 
@@ -27,7 +30,7 @@ For each project, document a standard's scope, edition, applicability, mapped fe
 
 ## Project ownership and source of truth
 
-- **This repository** is the home for the cross-domain standards index and the per-project YazSes and NovaFabric applicability inventories.
+- **This repository** is the home for the cross-domain standards index and the per-project YazSes, NovaFabric and Agent Movement applicability inventories.
 - **[YazSes](https://github.com/MSKazemi/yazses)** remains the source of truth for actual software behavior, tests, ADRs, research protocols and implementation decisions, including [AGENTS.md](https://github.com/MSKazemi/yazses/blob/main/AGENTS.md).
 - **[NovaFabric](https://github.com/MSKazemi/novafabric)** remains the source of truth for shipped software behavior, tests and conformance claims, including its [standards-conformance reference](https://github.com/MSKazemi/novafabric/blob/main/docs/standards-conformance.md).
 - Proposed engineering work should link existing project issues rather than duplicating their tracking here.
