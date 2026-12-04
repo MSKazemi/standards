@@ -11,7 +11,7 @@ A version-aware, public index of **standards, specifications, protocols, guidanc
 
 The YazSes register currently contains **98 reference entries across 10 categories**, originally researched on **2026-11-21**.
 
-The Agent Movement register contains **284 catalog entries** (42 previously version-tracked references plus 242 additional discovery candidates across 16 topical groups), assembled on **2026-11-21**. Many added entries remain **unverified for exact current edition and maturity**; the list is a research inventory, not a certification or 284 unique normative standards. See its [verification backlog](projects/agent-movement-verification.md).
+The Agent Movement register contains **284 catalog entries** (42 previously version-tracked references plus 242 additional discovery candidates across 16 topical groups), assembled on **2026-11-21**. Many added entries remain **unverified for exact current edition and maturity**; the list is a research inventory, not a certification or 284 unique normative standards. See the [start-here guide](projects/agent-movement-start-here.md), [dated publisher metadata audit](data/agent-movement-source-audit.csv) (58 reviewed entries), and [verification backlog](projects/agent-movement-verification.md).
 
 ## How to interpret the lists
 
