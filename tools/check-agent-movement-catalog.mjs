@@ -66,7 +66,30 @@ function check(input){
  must(backlog.includes("../data/agent-movement-source-audit.csv")&&backlog.includes("agent-movement-start-here.md"),"backlog missing audit/guide links");
  for(const [name,content] of Object.entries(input))must(!/github\.com\/MSKazemi\/agent-movement(?:[\/#?]|$)|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}/i.test(content),"potential private link or credential marker in "+name);
  if(errs.length)throw Error(errs.slice(0,15).join("\n"));
- return {records:a.rows.length,unique_ids:ids.size,audit_records:b.rows.length,aliases:b.rows.filter(r=>r.outcome==="alias").length,markdown_rows:lines.length,discovery_groups:groups.size};
+ const core=a.rows.filter(r=>r.id.startsWith("expanded-")&&/tier=Core(;|$)/.test(r.notes));
+ const coreReviewed=core.filter(r=>reviews.has(r.id)).length;
+ const pending=pendingQueue(input);
+ const pendingCounts=pending.reduce((m,r)=>(m[r.priority]=(m[r.priority]||0)+1,m),{});
+ must(pending.length+b.rows.length===a.rows.length,"pending/audit partition mismatch");
+ must(core.length-coreReviewed===(pendingCounts.Core||0),"core queue mismatch");
+ // A correctly linked row must also show the matching review state, not just its name and source.
+ const expectedReview={reviewed_metadata:"Reviewed metadata",draft_metadata:"Draft metadata",replaced_draft:"Replaced draft",alias:"Alias — rfc8693"};
+ for(const r of a.rows.filter(x=>x.id.startsWith("expanded-"))){
+  const prefix="| ["+escape(r.name)+"]("+r.primary_source_url+") | ";
+  const state=reviews.has(r.id)?expectedReview[reviews.get(r.id).outcome]:"Pending";
+  const line=lines.find(x=>x.startsWith(prefix));
+  must(line&&line.endsWith(" | "+state+" |"),r.id+" Markdown review label mismatch");
+ }
+ if(errs.length)throw Error(errs.slice(0,15).join("\n"));
+ return {records:a.rows.length,unique_ids:ids.size,audit_records:b.rows.length,aliases:b.rows.filter(r=>r.outcome==="alias").length,markdown_rows:lines.length,discovery_groups:groups.size,core_discovery_records:core.length,core_metadata_observations:coreReviewed,pending_records:pending.length,pending_by_priority:pendingCounts};
+}
+function pendingQueue(input){
+ const {rows}=parseCSV(input.csv),reviews=new Set(parseCSV(input.audit).rows.map(r=>r.record_id));
+ const rank={Core:0,Historical:1,Conditional:2,Watch:3};
+ return rows.filter(r=>!reviews.has(r.id)).map(r=>({
+  id:r.id,priority:r.id.startsWith("expanded-")?(r.notes.match(/tier=(Core|Conditional|Watch)(;|$)/)?.[1]||"Watch"):"Historical",
+  name:r.name,source:r.primary_source_url
+ })).sort((a,b)=>rank[a.priority]-rank[b.priority]||a.id.localeCompare(b.id,"en"));
 }
 function selfTest(input){
  const base=parseCSV(input.csv),a=parseCSV(input.audit);
@@ -77,7 +100,8 @@ function selfTest(input){
  ["missing Markdown row",{...input,markdown:input.markdown.replace(/^\| \[.*\]\(https:\/\/.*\n/m,"")}],
  ["unknown audit record",{...input,audit:writeCSV(a.header,a.rows.map((r,i)=>i===0?{...r,record_id:"missing-record",canonical_id:"missing-record"}:r))}],
  ["self-alias",{...input,audit:writeCSV(a.header,a.rows.map(r=>r.outcome==="alias"?{...r,canonical_id:r.record_id}:r))}],
- ["false promotion",{...input,csv:writeCSV(base.header,base.rows.map(r=>r.id.startsWith("expanded-")&&!r.accessed?{...r,accessed:"2026-12-04"}:r))}]
+ ["false promotion",{...input,csv:writeCSV(base.header,base.rows.map(r=>r.id.startsWith("expanded-")&&!r.accessed?{...r,accessed:"2026-12-04"}:r))}],
+ ["incorrect Markdown review label",{...input,markdown:input.markdown.replace(/ \| Reviewed metadata \|\n/," | Pending |\n")}]
  ];
  const rejected=[];for(const [n,x] of mutants){try{check(x)}catch(e){rejected.push(n)}}
  if(rejected.length!==mutants.length)throw Error("negative controls not rejected "+JSON.stringify(rejected));
@@ -94,7 +118,9 @@ try {
   guide:file("projects/agent-movement-start-here.md"),
   backlog:file("projects/agent-movement-verification.md"),
  };
- console.log(JSON.stringify(check(input), null, 2));
+ const report=check(input);
+ if(process.argv.includes("--pending")) console.log(JSON.stringify(pendingQueue(input),null,2));
+ else console.log(JSON.stringify(report, null, 2));
  if(process.argv.includes("--self-test")) console.log("Rejected mutations: " + selfTest(input).join(", "));
 } catch(error) {
  console.error(error.message);
