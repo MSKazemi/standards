@@ -35,6 +35,23 @@ Investigate A2A delegation, MCP version negotiation and least-privilege tool reb
 
 These are alternative or complementary building blocks; do not implement every profile simultaneously. Read applicable updates and choose the smallest testable contract. The status distinctions and source-snapshot limitations are in the dated audit.
 
+## Conceptual standards layers (not an implementation)
+
+The layers below identify distinct obligations. A deployment selects only the profiles it needs. In particular, the effect boundary is a separate research problem: identity, policy, ciphertext, transport and signed evidence do not themselves enforce an exclusive owner.
+
+```mermaid
+flowchart TD
+    I["Identity and authentication<br/>SPIFFE / OpenID Connect / SCIM"]
+    A["Delegated authority<br/>OAuth / PKCE / ABAC / DPoP"]
+    S["Protected portable state<br/>JSON Schema / CBOR / JWE / HPKE"]
+    E["Independent effect enforcement<br/>Policy / fencing / revocation / closure"]
+    V["Verifiable evidence<br/>SCITT / COSE / PROV / RATS"]
+    P["Software supply-chain integrity<br/>SLSA / SPDX / CycloneDX / Sigstore"]
+    I --> A --> S --> E --> V --> P
+```
+
+The arrows express a reading order and conceptual dependency, not a wire sequence or deployed trust topology. Supply-chain verification can occur at admission and throughout the lifecycle; it need not occur last. Independent enforcement at every covered sink, bounded evidence, and unknown outcomes must be specified and tested separately. The [dated metadata ledger](../data/agent-movement-source-audit.csv) identifies exact observed editions and limitations.
+
 ## LATER — conditional deployments
 
 DDS Security, OPC UA, hardware attestation, cloud/edge orchestration, ISO 12100 and IEC/ISA safety/security requirements are deployment-specific. Before physical actuation, require independent hazard assessment, separate safety controllers and operator approval. Simulator results never establish real robot conformity. Before a regulated or commercial deployment, assess applicable legal scope independently.

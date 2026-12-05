@@ -31,7 +31,8 @@ function check(input){
  must(b.header.join(",")==="record_id,checked_on,outcome,reference_checked,date_as_reported,publisher_status,evidence_url,additional_evidence_url,canonical_id,review_note","audit header");
  const ids=new Map(a.rows.map(x=>[x.id,x])),reviews=new Map(b.rows.map(x=>[x.record_id,x]));
  must(ids.size===a.rows.length,"duplicate catalog ID");must(reviews.size===b.rows.length,"duplicate audit ID");
- const http=s=>/^https:\/\/[^\/\s?#]+(?:[\/?#][^\s]*)?$/.test(s);
+ // Strict URL syntax, offline. Official-host authenticity is an editorial check.
+ const http=s=>typeof s==="string"&&/^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?(?:[/?#][^\s\\<>]*)?$/i.test(s);
  const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
  const escape=s=>String(s??"").replaceAll("|","\\|").replaceAll("[","\\[").replaceAll("]","\\]").replace(/\s+/g," ");
  const lines=markdown.split(/\r?\n/).filter(x=>/^\| \[.*\]\(https:\/\//.test(x));
@@ -42,13 +43,24 @@ function check(input){
   const key=`| [${escape(r.name)}](${r.primary_source_url}) | `;prefixes.set(key,(prefixes.get(key)||0)+1);
   must(/^[a-z0-9][a-z0-9-]*$/.test(r.id),r.id+" invalid id");
   // Some historical notes are legitimately empty. Mandatory discovery metadata is checked separately.
-  must(Boolean(r.name&&r.layer&&r.movement_implication),r.id+" missing content");
+  must(Boolean(r.name&&r.layer&&r.movement_implication&&r.governing_body&&r.maturity),r.id+" missing content");
+  must(!r.accessed||date(r.accessed),r.id+" malformed catalog access date");
   must(http(r.primary_source_url)&&http(r.change_watch_url),r.id+" invalid source syntax");
   if(r.id.startsWith("expanded-")){
-   must(/tier=(Core|Conditional|Watch)(;|$)/.test(r.notes),r.id+" priority missing");
+   const priorities=[...r.notes.matchAll(/(?:^|; )tier=(Core|Conditional|Watch)(?=;|$)/g)];
+   const tracks=[...r.notes.matchAll(/(?:^|; )tracks=(C[1-7](?: C[1-7])*)(?=;|$)/g)];
+   must(priorities.length===1,r.id+" invalid research priority");
+   must(tracks.length===1&&new Set(tracks[0][1].split(" ")).size===tracks[0][1].split(" ").length,r.id+" invalid research tracks");
    const v=reviews.get(r.id);
-   if(!v)must(!r.accessed&&r.latest_version==="not individually version-verified",r.id+" unreviewed row promoted");
-   else must(r.accessed===v.checked_on&&r.latest_version===v.reference_checked&&r.primary_source_url===v.evidence_url&&r.maturity===v.publisher_status,r.id+" audit/catalog drift");
+   if(!v){
+    must(!r.accessed&&r.latest_version==="not individually version-verified"&&r.release_date==="not individually rechecked",r.id+" unreviewed row promoted");
+    must(!/(?:^|; )review=/.test(r.notes),r.id+" unreviewed status marker");
+   } else {
+    must(r.accessed===v.checked_on&&r.latest_version===v.reference_checked&&r.primary_source_url===v.evidence_url&&r.change_watch_url===(v.additional_evidence_url||v.evidence_url)&&r.maturity===v.publisher_status,r.id+" audit/catalog drift");
+    const markers=[...r.notes.matchAll(/(?:^|; )review=([a-z_]+)(?=;|$)/g)];
+    must(markers.length===1&&markers[0][1]===v.outcome,r.id+" review note/outcome mismatch");
+    if(v.outcome==="alias")must(r.notes.split("; ").includes("canonical_id="+v.canonical_id),r.id+" alias note mismatch");
+   }
   }
  }
  for(const [key,n] of prefixes)must(seen.get(key)===n,"missing or repeated Markdown reference "+key.slice(0,180));
@@ -61,7 +73,7 @@ function check(input){
  }
  const groups=new Map();for(const r of a.rows.filter(x=>x.id.startsWith("expanded-")))groups.set(r.layer,(groups.get(r.layer)||0)+1);
  for(const [g,n] of groups)must(markdown.includes("### "+g+" ("+n+")"),"category heading count mismatch "+g);
- for(const l of ["projects/yazses.md","projects/agent-movement.md","projects/agent-movement-start-here.md","data/agent-movement-source-audit.csv","projects/agent-movement-verification.md"])must(readme.includes(l),"README missing "+l);
+ for(const l of ["projects/yazses.md","projects/novafabric.md","projects/kubeintellect.md","projects/agent-movement.md","projects/agent-movement-start-here.md","data/agent-movement-source-audit.csv","projects/agent-movement-verification.md"])must(readme.includes("]("+l+")"),"README missing "+l);
  must(guide.includes("../data/agent-movement-source-audit.csv")&&guide.includes("agent-movement-verification.md"),"guide missing audit/backlog links");
  must(backlog.includes("../data/agent-movement-source-audit.csv")&&backlog.includes("agent-movement-start-here.md"),"backlog missing audit/guide links");
  for(const [name,content] of Object.entries(input))must(!/github\.com\/MSKazemi\/agent-movement(?:[\/#?]|$)|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}/i.test(content),"potential private link or credential marker in "+name);
@@ -75,12 +87,15 @@ function check(input){
  must(pending.length+b.rows.length===a.rows.length,"pending/audit partition mismatch");
  must(core.length-coreReviewed===(pendingCounts.Core||0),"core queue mismatch");
  // A correctly linked row must also show the matching review state, not just its name and source.
- const expectedReview={reviewed_metadata:"Reviewed metadata",draft_metadata:"Draft metadata",replaced_draft:"Replaced draft",alias:"Alias — rfc8693"};
+ const expectedReview={reviewed_metadata:"Reviewed metadata",draft_metadata:"Draft metadata",replaced_draft:"Replaced draft"};
  for(const r of a.rows.filter(x=>x.id.startsWith("expanded-"))){
   const prefix="| ["+escape(r.name)+"]("+r.primary_source_url+") | ";
-  const state=reviews.has(r.id)?expectedReview[reviews.get(r.id).outcome]:"Pending";
+  const v=reviews.get(r.id);
+  const state=v?(v.outcome==="alias"?"Alias — "+v.canonical_id:expectedReview[v.outcome]):"Pending";
   const line=lines.find(x=>x.startsWith(prefix));
+  const expected=prefix+(r.notes.match(/tier=(Core|Conditional|Watch)(;|$)/)?.[1]||"")+" | "+escape(r.movement_implication)+" | "+escape(r.notes.match(/tracks=([^;]+)/)?.[1]||"")+" | "+state+" |";
   must(line&&line.endsWith(" | "+state+" |"),r.id+" Markdown review label mismatch");
+  must(line===expected,r.id+" Markdown research fields mismatch");
  }
  for(const r of historical){
   const prefix="| ["+escape(r.name)+"]("+r.primary_source_url+") | ";
@@ -99,21 +114,43 @@ function pendingQueue(input){
   name:r.name,source:r.primary_source_url
  })).sort((a,b)=>rank[a.priority]-rank[b.priority]||a.id.localeCompare(b.id,"en"));
 }
+// Mutations must actually change an input and trigger the intended diagnostic.
 function selfTest(input){
  const base=parseCSV(input.csv),a=parseCSV(input.audit);
- const mutants=[
- ["duplicate ID",{...input,csv:writeCSV(base.header,[...base.rows,base.rows[0]])}],
- ["malformed quoting",{...input,csv:input.csv+'"'}],
- ["wrong row width",{...input,csv:input.csv+"short,row\n"}],
- ["missing Markdown row",{...input,markdown:input.markdown.replace(/^\| \[.*\]\(https:\/\/.*\n/m,"")}],
- ["unknown audit record",{...input,audit:writeCSV(a.header,a.rows.map((r,i)=>i===0?{...r,record_id:"missing-record",canonical_id:"missing-record"}:r))}],
- ["self-alias",{...input,audit:writeCSV(a.header,a.rows.map(r=>r.outcome==="alias"?{...r,canonical_id:r.record_id}:r))}],
- ["false promotion",{...input,csv:writeCSV(base.header,base.rows.map(r=>r.id.startsWith("expanded-")&&!r.accessed?{...r,accessed:"2026-12-04"}:r))}],
- ["incorrect Markdown review label",{...input,markdown:input.markdown.replace(/ \| Reviewed metadata \|\n/," | Pending |\n")}],
- ["missing historical observation",{...input,markdown:input.markdown.replace(/^(\| \[.*?\]\(https:\/\/[^\n]*?) \| \[[^\n]*?\]\(https:\/\/[^\n]*?\) — [^\n]+ \|$/m,"$1 | Pending |")}]
- ];
- const rejected=[];for(const [n,x] of mutants){try{check(x)}catch(e){rejected.push(n)}}
- if(rejected.length!==mutants.length)throw Error("negative controls not rejected "+JSON.stringify(rejected));
+ const mutants=[];
+ const csvWith=(id,change)=>writeCSV(base.header,base.rows.map(r=>r.id===id?{...r,...change}:r));
+ const auditWith=(id,change)=>writeCSV(a.header,a.rows.map(r=>r.record_id===id?{...r,...change}:r));
+ const add=(name,expected,patch)=>mutants.push({name,expected,input:{...input,...patch}});
+ const reviewed=base.rows.find(r=>r.id.startsWith("expanded-")&&r.accessed);
+ const historical=base.rows.find(r=>!r.id.startsWith("expanded-")&&a.rows.some(v=>v.record_id===r.id));
+ const alias=a.rows.find(r=>r.outcome==="alias");
+ if(!reviewed||!historical||!alias||!base.rows.length||!a.rows.length)throw Error("Catalog self-test fixtures unavailable");
+ add("duplicate ID","duplicate catalog ID",{csv:writeCSV(base.header,[...base.rows,base.rows[0]])});
+ add("malformed quoting","unterminated quoted field",{csv:input.csv+'"'});
+ add("wrong row width","row width mismatch",{csv:input.csv+"short,row\n"});
+ add("missing Markdown row","Markdown row count differs from CSV",{markdown:input.markdown.replace(/^\| \[.*\]\(https:\/\/.*\n/m,"")});
+ add("unknown audit record","missing catalog record",{audit:auditWith(a.rows[0].record_id,{record_id:"missing-record",canonical_id:"missing-record"})});
+ add("self-alias","invalid alias target",{audit:auditWith(alias.record_id,{canonical_id:alias.record_id})});
+ // Use a reviewed row and remove its evidence to create a false-promotion case
+ // even when the real catalog has zero pending records.
+ add("false promotion","unreviewed row promoted",{audit:writeCSV(a.header,a.rows.filter(r=>r.record_id!==reviewed.id))});
+ add("incorrect Markdown review label","Markdown review label mismatch",{markdown:input.markdown.replace(/ \| Reviewed metadata \|\n/," | Pending |\n")});
+ add("missing historical observation","historical observation mismatch",{markdown:input.markdown.replace(/^(\| \[.*?\]\(https:\/\/[^\n]*?) \| \[[^\n]*?\]\(https:\/\/[^\n]*?\) — [^\n]+ \|$/m,"$1 | Pending |")});
+ add("invalid source host","invalid source syntax",{csv:csvWith(reviewed.id,{change_watch_url:"https://publisher.example@wrong.example/"})});
+ add("watch URL drift","audit/catalog drift",{csv:csvWith(reviewed.id,{change_watch_url:"https://example.org/changed"})});
+ add("review marker mismatch","review note/outcome mismatch",{csv:csvWith(reviewed.id,{notes:reviewed.notes.replace(/; review=[a-z_]+;/,"; review=alias;")})});
+ add("missing cross-project navigation","README missing projects/novafabric.md",{readme:input.readme.replaceAll("](projects/novafabric.md)","](projects/novafabric-missing.md)")});
+ add("invalid research tracks","invalid research tracks",{csv:csvWith(reviewed.id,{notes:reviewed.notes.replace(/tracks=[^;]+;/,"tracks=C8;")})});
+ add("invalid catalog date","malformed catalog access date",{csv:csvWith(historical.id,{accessed:"2026-02-30"})});
+ add("altered research rationale","Markdown research fields mismatch",{csv:csvWith(reviewed.id,{movement_implication:reviewed.movement_implication+" (mutated)"})});
+ const rejected=[];
+ for(const test of mutants){
+  if(Object.keys(input).every(k=>input[k]===test.input[k]))throw Error("no-op mutation: "+test.name);
+  let message="";
+  try{check(test.input)}catch(e){message=String(e.message)}
+  if(!message.includes(test.expected))throw Error("wrong/no rejection for "+test.name+": "+message);
+  rejected.push(test.name);
+ }
  return rejected;
 }
 const root = new URL("../", import.meta.url);
