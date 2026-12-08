@@ -2,7 +2,7 @@
 
 **Purpose:** a broad, cross-domain, research-oriented list of standards, protocols, drafts, frameworks and regulations related to **AI-agent delegation and controlled movement of work across executors**.
 
-**Catalog assembled:** 2026-11-21 (Europe/Rome). **Metadata audit:** 2026-12-04. **Public register status:** research inventory; **not** a certification, conformance claim, legal interpretation, or production/safety assurance. **Scope:** 284 entries (**42 earlier version-tracked references** plus **242 discovery candidates**). **Machine-readable record:** [data/agent-movement-standards.csv](../data/agent-movement-standards.csv).
+**Catalog assembled:** 2026-11-21 (Europe/Rome). **Metadata audit:** 2026-12-08. **Public register status:** research inventory; **not** a certification, conformance claim, legal interpretation, or production/safety assurance. **Scope:** 284 entries (**42 earlier version-tracked references** plus **242 discovery candidates**). **Machine-readable record:** [data/agent-movement-standards.csv](../data/agent-movement-standards.csv).
 
 This register intentionally contains **only standards-related research content**. It does not reproduce private project implementation documents, research source code, confidential tests, user/partner data, or internally held decisions.
 
@@ -11,7 +11,7 @@ This register intentionally contains **only standards-related research content**
 - **Formal normative standards** (e.g., ISO/IEC, IEC, IEEE, W3C Recommendations, finalized RFCs) are different from **community protocols**, **vendor-led specifications**, **IETF Internet-Drafts**, **research methods** and **laws/regulations**.
 - A standard appears because it **may** support a research question, not because it is mandatory, currently implemented, or certified.
 - `Core` means central to studying independently authorized agent continuity; `Conditional` depends on a platform, deployment or product scope; `Watch` is adjacent or emerging. These labels are **research priorities**, not compliance obligations.
-- **Version validity:** the first 42 records preserve earlier source-reported versions and access dates. The expansion began with 242 discovery candidates. 108 now have dated publisher-metadata reviews (including draft and alias records); 134 remain without a December observation. **No blanket current-edition claim is made.**
+- **Version validity:** the first 42 records preserve earlier source-reported versions and access dates. The expansion began with 242 discovery candidates. 142 now have dated publisher-metadata reviews (including draft and alias records); 100 remain without a December observation. **No blanket current-edition claim is made.**
 - An official landing page does not guarantee the cited exact edition is still available; catalog-level links and ISO/IEC part numbers require item-level verification.
 - `C1` foundations; `C2` continuity; `C3` compatibility; `C4` trust/safety; `C5` fault-tolerant migration; `C6` provenance; `C7` intelligent mobility. The C1–C7 tags in the CSV are **research lenses**, not compliance standards.
 - Individual standards can be repeated in related groups or appear both in a dated version tracker and in the expansion; treat the total as **catalog entries**, not distinct standardization documents.
@@ -19,7 +19,7 @@ This register intentionally contains **only standards-related research content**
 ## Evidence and how to get started
 
 - [Start here: standards-to-experiment guide](agent-movement-start-here.md)
-- [Publisher metadata audit](../data/agent-movement-source-audit.csv) — 150 scoped observations, including one explicitly linked alias; 134 inventory records have no December audit entry. All 58 Core discoveries and all 42 historical records have an observation. Some living formats, grouped records, series, drafts and cached publisher snapshots have narrower review scope; coverage is not full current-edition or normative verification.
+- [Publisher metadata audit](../data/agent-movement-source-audit.csv) — 184 scoped observations, including one explicitly linked alias; 100 inventory records have no December audit entry. All 58 Core discoveries and all 42 historical records have an observation. Some living formats, grouped records, series, drafts and cached publisher snapshots have narrower review scope; coverage is not full current-edition or normative verification.
 - [Verification backlog](agent-movement-verification.md) — includes the deterministic remaining review queue.
 
 An audit row checks publisher metadata observed in retrieved sources, not full-text normative requirements, implementation, subsequent revisions, or legal compliance. Historical rows are preserved; dated observations supplement them.
@@ -251,41 +251,41 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | Reference and source | Research priority | Relevance | Research tracks | Metadata review |
 | --- | --- | --- | --- | --- |
 | [ISO/IEC 22989:2022 AI terminology](https://www.iso.org/standard/74296.html) | Core | Common AI lifecycle and model terms | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
-| [ISO/IEC 23053:2022 Framework for ML AI systems](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Decompose task and model/runtime state | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC 23053:2022 Framework for ML AI systems](https://www.iso.org/standard/74438.html) | Conditional | Decompose task and model/runtime state | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC 23894:2023 AI risk management](https://www.iso.org/standard/77304.html) | Core | Risk evaluation for relocation decisions | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC 42001:2023 AI management systems](https://www.iso.org/standard/42001) | Core | Govern AI control responsibilities | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC 42005:2025 AI impact assessment](https://www.iso.org/standard/42005?browse=ics) | Core | Assess impact of autonomous movement decisions | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC 42006:2025 Certification bodies for AI management systems](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Distinguish independent certification from prototype evidence | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 38507:2022 Governance implications of AI](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Enterprise accountability and oversight | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC 38507:2022 Governance implications of AI](https://www.iso.org/standard/56641.html) | Conditional | Enterprise accountability and oversight | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC 5338:2023 AI system lifecycle processes](https://www.iso.org/standard/81118.html) | Core | Define lifecycle stages for movement and retirement | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
-| [ISO/IEC 5339:2024 Guidance for AI applications](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Application-level documentation and boundaries | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 5392:2024 Knowledge engineering reference architecture](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Semantic knowledge-state interoperability | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC TR 5469:2024 AI and functional safety](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Risk of AI integrated with industrial control | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC TS 6254:2025 AI explainability](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Explain a decision to move or refuse | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 8183:2023 AI data lifecycle](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | State retention, consent and deletion | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC 5339:2024 Guidance for AI applications](https://www.iso.org/standard/81120.html) | Conditional | Application-level documentation and boundaries | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC 5392:2024 Knowledge engineering reference architecture](https://www.iso.org/standard/81228.html) | Conditional | Semantic knowledge-state interoperability | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC TR 5469:2024 AI and functional safety](https://www.iso.org/standard/81283.html) | Conditional | Risk of AI integrated with industrial control | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC TS 6254:2025 AI explainability](https://www.iso.org/standard/82148.html?browse=tc) | Conditional | Explain a decision to move or refuse | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC 8183:2023 AI data lifecycle](https://www.iso.org/standard/83002.html) | Conditional | State retention, consent and deletion | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TS 8200:2024 AI controllability](https://www.iso.org/standard/83012.html) | Core | Intervention, stopping and authority withdrawal | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TS 12791:2024 ML bias treatment](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Destination-dependent bias analysis | C1 C2 C3 C4 C6 C7 | Pending |
 | [ISO/IEC 12792:2025 AI transparency taxonomy](https://www.iso.org/standard/84111.html) | Core | Specify evidence disclosure and limitation categories | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TR 17903:2024 Computing devices for ML](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Destination compute hardware compatibility | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC TR 20226:2025 AI sustainability](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Energy and environmental placement impacts | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC TR 20226:2025 AI sustainability](https://www.iso.org/standard/86177.html) | Conditional | Energy and environmental placement impacts | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TR 21221:2025 Beneficial AI systems](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Human impact of autonomy decisions | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC TR 24027:2021 AI bias](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Bias risk during delegation or placement | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC TR 24028:2020 AI trustworthiness](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Trust assumptions and assurance boundaries | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC TR 24027:2021 AI bias](https://www.iso.org/standard/77607.html) | Conditional | Bias risk during delegation or placement | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC TR 24028:2020 AI trustworthiness](https://www.iso.org/standard/77608.html) | Conditional | Trust assumptions and assurance boundaries | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TR 24029-1:2021 Neural network robustness](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Robustness evaluations for model-backed work | C1 C2 C3 C4 C6 C7 | Pending |
 | [ISO/IEC 24029-2:2023 Neural network robustness formal methods](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Limit formal claims about learned models | C1 C2 C3 C4 C6 C7 | Pending |
 | [ISO/IEC TR 24030:2024 AI use cases](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Document representative deployment scenarios | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC TR 24368:2022 AI ethics and societal concerns](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Responsible agent autonomy research framing | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC TR 24368:2022 AI ethics and societal concerns](https://www.iso.org/standard/78507.html) | Conditional | Responsible agent autonomy research framing | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TR 24372:2021 AI computational approaches](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Classify computation and state portability | C1 C2 C3 C4 C6 C7 | Pending |
 | [ISO/IEC 25059:2023 AI system quality model](https://www.iso.org/standard/80655.html) | Core | System quality metrics beyond task success | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
-| [ISO/IEC TS 25058:2024 AI quality evaluation](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Evaluation methodology and evidence reporting | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC TS 25058:2024 AI quality evaluation](https://www.iso.org/standard/82570.html) | Conditional | Evaluation methodology and evidence reporting | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TR 42106:2026 — differentiated AI system quality benchmarking](https://www.iso.org/standard/42106?browse=ics) | Watch | Fair outcome-focused mobility comparisons; verify edition and title | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TS 42112:2026 ML training efficiency](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Resource tradeoff benchmark scope | C1 C2 C3 C4 C6 C7 | Pending |
 | [ISO/IEC TS 42119-2:2025 AI system testing](https://www.iso.org/standard/84127.html) | Core | Design testable quality and failure requirements | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
-| [ISO/IEC 5259-1:2024 ML data quality terminology](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Quality of transported state and context | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 5259-2:2024 ML data quality measures](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Measure fidelity and loss after handoff | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 5259-3:2024 ML data quality management](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Data-quality management policy | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 5259-4:2024 ML data quality process](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Operationalize state data checks | C1 C2 C3 C4 C6 C7 | Pending |
-| [ISO/IEC 5259-5:2025 ML data quality governance](https://www.iso.org/committee/6794475/x/catalogue/) | Conditional | Govern state data ownership and lifecycle | C1 C2 C3 C4 C6 C7 | Pending |
+| [ISO/IEC 5259-1:2024 ML data quality terminology](https://www.iso.org/standard/81088.html) | Conditional | Quality of transported state and context | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC 5259-2:2024 ML data quality measures](https://www.iso.org/standard/81860.html) | Conditional | Measure fidelity and loss after handoff | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC 5259-3:2024 ML data quality management](https://www.iso.org/standard/81092.html) | Conditional | Data-quality management policy | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC 5259-4:2024 ML data quality process](https://www.iso.org/standard/81093.html) | Conditional | Operationalize state data checks | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
+| [ISO/IEC 5259-5:2025 ML data quality governance](https://www.iso.org/standard/84150.html) | Conditional | Govern state data ownership and lifecycle | C1 C2 C3 C4 C6 C7 | Reviewed metadata |
 | [ISO/IEC TR 5259-6:2026 Data quality visualization](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Analyze missing or altered transfer state | C1 C2 C3 C4 C6 C7 | Pending |
 | [ISO/IEC TS 4213:2022 ML classification quality](https://www.iso.org/committee/6794475/x/catalogue/) | Watch | Optional classification assessment metrics | C1 C2 C3 C4 C6 C7 | Pending |
 
@@ -308,21 +308,21 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | --- | --- | --- | --- | --- |
 | [NIST AI Risk Management Framework 1.0](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10) | Core | Risk governance of agent decision and effect authority | C1 C4 C6 C7 | Reviewed metadata |
 | [NIST AI 600-1 Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) | Core | Generative model and agent-specific risk management | C1 C4 C6 C7 | Reviewed metadata |
-| [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) | Conditional | Operational security management and recovery | C1 C4 C6 C7 | Pending |
+| [NIST Cybersecurity Framework 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final) | Conditional | Operational security management and recovery | C1 C4 C6 C7 | Reviewed metadata |
 | [NIST SP 800-207 Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) | Core | Continuous revalidation at movement boundaries | C1 C4 C6 C7 | Reviewed metadata |
-| [NIST SP 800-53 Security and Privacy Controls](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | Conditional | Controls for endpoints, secrets and audit stores | C1 C4 C6 C7 | Pending |
+| [NIST SP 800-53 Security and Privacy Controls](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | Conditional | Controls for endpoints, secrets and audit stores | C1 C4 C6 C7 | Reviewed metadata |
 | [NIST SP 800-63-4 Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/4/final) | Core | Identity strength and authentication requirements | C1 C4 C6 C7 | Reviewed metadata |
 | [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | Core | Threat classification for malicious agent collaboration | C1 C4 C6 C7 | Reviewed metadata |
-| [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llmrisk/) | Conditional | Model injection and excessive agency attack classes | C1 C4 C6 C7 | Pending |
-| [MITRE ATLAS](https://atlas.mitre.org/) | Conditional | Adversarial machine learning threat mapping | C1 C4 C6 C7 | Pending |
-| [MITRE ATT&CK](https://attack.mitre.org/) | Conditional | Host compromise and credential theft adversary patterns | C1 C4 C6 C7 | Pending |
-| [IEEE 7000-2021 Ethical design process](https://standards.ieee.org/initiatives/autonomous-intelligence-systems/standards/) | Conditional | Ethical and stakeholder impact records | C1 C4 C6 C7 | Pending |
+| [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/) | Conditional | Model injection and excessive agency attack classes | C1 C4 C6 C7 | Reviewed metadata |
+| [MITRE ATLAS](https://github.com/mitre-atlas/atlas-data/releases) | Conditional | Adversarial machine learning threat mapping | C1 C4 C6 C7 | Reviewed metadata |
+| [MITRE ATT&CK](https://attack.mitre.org/resources/versions/) | Conditional | Host compromise and credential theft adversary patterns | C1 C4 C6 C7 | Reviewed metadata |
+| [IEEE 7000-2021 Ethical design process](https://standards.ieee.org/ieee/7000/6781/) | Conditional | Ethical and stakeholder impact records | C1 C4 C6 C7 | Reviewed metadata |
 | [IEEE 7001-2021 Autonomous systems transparency](https://standards.ieee.org/ieee/7001/6929/) | Core | Observable authorized movement disclosures | C1 C4 C6 C7 | Reviewed metadata |
-| [IEEE 7002-2022 Data privacy process](https://standards.ieee.org/initiatives/autonomous-intelligence-systems/standards/) | Conditional | Privacy of transmitted task context | C1 C4 C6 C7 | Pending |
-| [IEEE 7003-2024 Algorithmic bias](https://standards.ieee.org/initiatives/autonomous-intelligence-systems/standards/) | Conditional | Unfair destination or agent selection | C1 C4 C6 C7 | Pending |
-| [IEEE 7007-2021 Ontology for ethical robotics](https://standards.ieee.org/initiatives/autonomous-intelligence-systems/standards/) | Watch | Ethical interoperability with embodied agents | C1 C4 C6 C7 | Pending |
+| [IEEE 7002-2022 Data privacy process](https://standards.ieee.org/ieee/7002/6898/) | Conditional | Privacy of transmitted task context | C1 C4 C6 C7 | Reviewed metadata |
+| [IEEE 7003-2024 Algorithmic bias](https://standards.ieee.org/ieee/7003/11357/) | Conditional | Unfair destination or agent selection | C1 C4 C6 C7 | Reviewed metadata |
+| [IEEE 7007-2021 Ontology for ethical robotics](https://standards.ieee.org/ieee/7007/7070/) | Watch | Ethical interoperability with embodied agents | C1 C4 C6 C7 | Reviewed metadata |
 | [IEEE 7009-2024 Fail-safe autonomous systems](https://standards.ieee.org/ieee/7009/7096/) | Core | Safe refusal and fail-closed behavior | C1 C4 C6 C7 | Reviewed metadata |
-| [IEEE 7010-2020 Human well-being impact assessment](https://standards.ieee.org/initiatives/autonomous-intelligence-systems/standards/) | Watch | Human and societal impact of autonomous movements | C1 C4 C6 C7 | Pending |
+| [IEEE 7010-2020 Human well-being impact assessment](https://standards.ieee.org/ieee/7010/7718/) | Watch | Human and societal impact of autonomous movements | C1 C4 C6 C7 | Reviewed metadata |
 
 ### ISO/IEC information security, identity and privacy (16)
 
@@ -350,17 +350,17 @@ These 16 categories preserve the discovery IDs. Reviewed rows show observed meta
 | Reference and source | Research priority | Relevance | Research tracks | Metadata review |
 | --- | --- | --- | --- | --- |
 | [ISO/IEC 25010:2023 — product quality model](https://www.iso.org/standard/78176.html) | Core | Reliability and quality criteria for continuation | C1 C2 C3 C4 C6 | Reviewed metadata |
-| [ISO/IEC 25012 Data quality model](https://www.iso.org/) | Conditional | Measure meaning and completeness of moved state | C1 C2 C3 C4 C6 | Pending |
-| [ISO/IEC/IEEE 12207 Software lifecycle processes](https://www.iso.org/) | Conditional | Maintain safe adapter development process | C1 C2 C3 C4 C6 | Pending |
-| [ISO/IEC/IEEE 15288 System lifecycle processes](https://www.iso.org/) | Conditional | Model handoff as a system-of-systems transition | C1 C2 C3 C4 C6 | Pending |
-| [ISO/IEC/IEEE 29119 Software testing series](https://www.iso.org/) | Conditional | Document repeatable adversarial test methods | C1 C2 C3 C4 C6 | Pending |
-| [ISO/IEC/IEEE 29148 Requirements engineering](https://www.iso.org/) | Conditional | Falsifiable handoff acceptance criteria | C1 C2 C3 C4 C6 | Pending |
-| [IEEE 1012 Verification and Validation](https://standards.ieee.org/) | Conditional | Independent validation discipline | C1 C2 C3 C4 C6 | Pending |
+| [ISO/IEC 25012 Data quality model](https://www.iso.org/standard/35736.html) | Conditional | Measure meaning and completeness of moved state | C1 C2 C3 C4 C6 | Reviewed metadata |
+| [ISO/IEC/IEEE 12207 Software lifecycle processes](https://www.iso.org/standard/90219.html) | Conditional | Maintain safe adapter development process | C1 C2 C3 C4 C6 | Reviewed metadata |
+| [ISO/IEC/IEEE 15288 System lifecycle processes](https://www.iso.org/standard/81702.html) | Conditional | Model handoff as a system-of-systems transition | C1 C2 C3 C4 C6 | Reviewed metadata |
+| [ISO/IEC/IEEE 29119 Software testing series](https://www.iso.org/standard/81291.html) | Conditional | Document repeatable adversarial test methods | C1 C2 C3 C4 C6 | Reviewed metadata |
+| [ISO/IEC/IEEE 29148 Requirements engineering](https://www.iso.org/standard/72089.html) | Conditional | Falsifiable handoff acceptance criteria | C1 C2 C3 C4 C6 | Reviewed metadata |
+| [IEEE 1012 Verification and Validation](https://standards.ieee.org/ieee/1012/7324/) | Conditional | Independent validation discipline | C1 C2 C3 C4 C6 | Reviewed metadata |
 | [ISO 9001 Quality management systems](https://www.iso.org/) | Watch | Organizational quality process for later commercialization | C1 C2 C3 C4 C6 | Pending |
 | [ISO/IEC 20000-1 IT service management](https://www.iso.org/) | Watch | Future operational service management | C1 C2 C3 C4 C6 | Pending |
 | [ISO 22301 Business continuity](https://www.iso.org/) | Conditional | Recovery and service restoration objectives | C1 C2 C3 C4 C6 | Pending |
 | [ISO 31000 Risk management](https://www.iso.org/) | Watch | High-level risk and tradeoff framework | C1 C2 C3 C4 C6 | Pending |
-| [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) | Conditional | Web/API security controls for gateways | C1 C2 C3 C4 C6 | Pending |
+| [OWASP Application Security Verification Standard](https://asvs.owasp.org/) | Conditional | Web/API security controls for gateways | C1 C2 C3 C4 C6 | Reviewed metadata |
 
 ### Cloud, edge, WebAssembly and hardware attestation (12)
 
@@ -445,6 +445,14 @@ This pass records 32 additional conditional references: 20 RFCs, OpenID Connect 
 Important status distinctions: RFC 9053 (updated by RFC 9864), RFC 9180 and RFC 9334 are Informational; RFC 9162 is Experimental; RFC 8949 is Internet Standard STD 94. SCIM RFCs 7643/7644 list RFCs 9865/9967 updates. OCSP RFC 6960 lists RFCs 8954/9654 updates; TSP RFC 3161 lists RFC 5816; CDDL RFC 8610 lists RFC 9682. These update relationships require profile-specific reading before implementation. W3C Data Integrity, Bitstring Status List and Controlled Identifiers were observed as Recommendations dated 2025-05-15. NIST's project list distinguishes final SSDF 1.1 from draft 1.2; the observed SP 800-57 Part 1 Rev. 5 and Rev. 6 draft are separate records. The SLSA, SPDX, CycloneDX and Sigstore observations record specific versions or media types, not certification levels.
 
 Research consequence: cryptographic integrity, encryption, attestation, identity provisioning, credential status and artifact provenance solve different problems. A successful authorization request, certificate check, log inclusion, credential proof or SBOM must not be interpreted as exclusive task ownership or complete revocation. Test negative paths at independent enforcement points, including stale grants, unknown status, wrong recipients, conflicting revisions and omitted receipts.
+
+### ISO/IEC, assurance and lifecycle integration — 2026-12-08
+
+The draft integration combines three earlier source-backed staging reports without changing their original evidence rows: [17 ISO/IEC governance and data-quality observations](../docs/agent-movement-iso-governance-audit-2026-12-08.md), [12 NIST, IEEE, OWASP and MITRE observations](../docs/agent-movement-security-governance-audit-2026-12-08.md), and [five lifecycle, requirements and testing observations](../docs/lifecycle-requirements-verification-methodology.md). The reports remain dated snapshots of their staging phase. The integrated ledger now contains 184 scoped observations (150 prior + 34), not 184 independently recertified publications. The 34 records consist of 32 Conditional and two Watch entries. All 284 original source IDs and all 150 prior audit entries are retained.
+
+**Selected lifecycle spot checks:** indexed official publisher metadata consulted on 2026-12-08 again identifies ISO/IEC/IEEE 12207:2026 as edition 2, published 2026-04-29, and the 2017 edition as withdrawn. The newer ISO page for the 23053 amendment 2 project reports deletion at stage 20.98 on 2026-11-05; retain the earlier conflicting snapshot in the report. IEEE 1012-2024 is published 2025-08-22 and supersedes 1012-2016; the identifier year and publication year are different. NIST's 2025-08-27 announcement distinguishes SP 800-53 Rev. 5 from release 5.2.0 of its controls. These spot checks corroborate selected staged observations, not a second exhaustive independent source audit.
+
+**Keep boundaries:** published TRs and TSs retain their document types; the ISO/IEC/IEEE 29119 grouped row covers selected published and development-stage parts, not a single edition. OWASP 2025 retains its historical source identity with the 2026 successor in evidence. MITRE threat content, schema and website versions are distinct. All original source notes, snapshot limitations, conflicting amendment metadata and development stages are carried into the evidence ledger. The remaining 100 references (50 Conditional and 50 Watch) stay pending. No new normative compliance, legal applicability, product certification or runtime result is asserted.
 
 ## Verification and maintenance gates
 

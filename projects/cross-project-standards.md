@@ -7,7 +7,7 @@
 | Project | Register in this repository | Status as of integration review (2026-12-04) |
 | --- | --- | --- |
 | [KubeIntellect](https://github.com/MSKazemi/kubeintellect) | [KubeIntellect register](kubeintellect.md) and [traceability](kubeintellect-traceability.md) | 239 candidates; edition and link review pending |
-| Agent Movement (research) | [284-entry register](agent-movement.md) | 118 scoped metadata observations; 166 pending |
+| Agent Movement (research) | [284-entry register](agent-movement.md) | 184 scoped metadata observations; 100 pending (updated 2026-12-08 in this integration draft) |
 | [NovaFabric](https://github.com/MSKazemi/novafabric) | [264-entry register](novafabric.md) | 227 legacy references pending per-entry source curation |
 | [YazSes](https://github.com/MSKazemi/yazses) | [YazSes register](yazses.md) | 98-entry register on main |
 

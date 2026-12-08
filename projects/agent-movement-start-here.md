@@ -1,10 +1,10 @@
 # Agent Movement standards — start here
 
-**Review:** 2026-12-04 (Europe/Rome). **Research guidance only.** A staged standards-alignment plan for synthetic AI-agent task-continuity studies; no software behavior, deployment authorization or conformance is asserted.
+**Review:** 2026-12-08 (Europe/Rome). **Research guidance only.** A staged standards-alignment plan for synthetic AI-agent task-continuity studies; no software behavior, deployment authorization or conformance is asserted.
 
 ## Read the evidence first
 
-The [complete inventory](agent-movement.md) contains 284 catalog records. The [machine-readable catalog](../data/agent-movement-standards.csv) preserves 42 historical records and 242 discovery records. The [publisher metadata audit](../data/agent-movement-source-audit.csv) records 150 dated observations, including all 42 historical records and 108 discovery records and one explicit duplicate alias. All 58 Core-priority discovery records and all 42 historical records now have scoped observations; IEC series and community-draft observations remain scoped or provisional. A checked title or edition is not a checked normative clause.
+The [complete inventory](agent-movement.md) contains 284 catalog records. The [machine-readable catalog](../data/agent-movement-standards.csv) preserves 42 historical records and 242 discovery records. The [publisher metadata audit](../data/agent-movement-source-audit.csv) records 184 dated observations, including all 42 historical records and 142 discovery records and one explicit duplicate alias. All 58 Core-priority discovery records and all 42 historical records now have scoped observations; IEC series and community-draft observations remain scoped or provisional. A checked title or edition is not a checked normative clause.
 
 **Corrections:** RFC 8785 is Informational; RFC 9700 is BCP; ISO/IEC TR 42106:2026 is a Technical Report; ISO/IEC TS 8200:2024 addresses controllability of automated AI systems. ISO/IEC 24970 and 42105 are shown under publication, not published, in observed ISO records. OpenID Federation 1.1 is an approved final specification. The conversation-records draft has been replaced by a vCon extension proposal. RFC 8446 is superseded by RFC 9846 for TLS 1.3; RFC 9052 is part of STD 96; JSON Schema 2020-12 is a project-published draft dialect. IEC 61508 Part 1 has a newer observed pre-release, not a confirmed final edition. See the audit for links.
 
@@ -51,6 +51,10 @@ flowchart TD
 ```
 
 The arrows express a reading order and conceptual dependency, not a wire sequence or deployed trust topology. Supply-chain verification can occur at admission and throughout the lifecycle; it need not occur last. Independent enforcement at every covered sink, bounded evidence, and unknown outcomes must be specified and tested separately. The [dated metadata ledger](../data/agent-movement-source-audit.csv) identifies exact observed editions and limitations.
+
+## Governance, lifecycle and test design
+
+The [December 8 governance audit](../docs/agent-movement-iso-governance-audit-2026-12-08.md), [security assurance audit](../docs/agent-movement-security-governance-audit-2026-12-08.md) and [lifecycle verification methodology](../docs/lifecycle-requirements-verification-methodology.md) provide candidate requirement-to-test designs. Use existing issue ownership and an approved scope: select a pinned edition/profile, specify requirements and forbidden effects, choose independent test oracles, then record actual execution evidence. ISO/IEC/IEEE 12207:2026, 15288:2023, 29148:2018, scoped 29119 parts, ISO/IEC 25012:2008 and IEEE 1012-2024 support design and evaluation planning; their presence does not establish conformance. Separate a verified test result from validation of intended use, and never convert an unknown or not-run case to a pass.
 
 ## LATER — conditional deployments
 
